@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background-color: #1a1a2e;
+  color: #ffffff;
+}
+
+#app {
+  width: 1080px;
+  height: 1920px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー */
+header {
+  padding: 30px 60px;
+  background-color: #16213e;
+  border-bottom: 4px solid #0f3460;
+}
+
+#stop-name {
+  font-size: 72px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #e0e0e0;
+}
+
+#now-time {
+  font-size: 56px;
+  font-weight: 600;
+  color: #00d2ff;
+  margin-bottom: 8px;
+}
+
+#updated-at {
+  font-size: 28px;
+  color: #888888;
+}
+
+/* メイン */
+#departures {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 60px;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.departure-row {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  padding: 24px 40px;
+  background-color: #16213e;
+  border-radius: 16px;
+  border: 2px solid #0f3460;
+  min-height: 160px;
+}
+
+/* 1件目を強調 */
+.departure-row:first-child {
+  background-color: #0f3460;
+  border: 2px solid #00d2ff;
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+}
+
+.departure-time {
+  font-size: 64px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.departure-row:first-child .departure-time {
+  font-size: 76px;
+  color: #00d2ff;
+}
+
+.departure-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.departure-destination {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.departure-route {
+  font-size: 32px;
+  color: #aaaaaa;
+}
+
+.departure-stand {
+  font-size: 28px;
+  color: #cccccc;
+  margin-top: 4px;
+}
+
+.departure-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+}
+
+.departure-countdown {
+  font-size: 60px;
+  font-weight: 700;
+  color: #00d2ff;
+  white-space: nowrap;
+}
+
+.departure-row:first-child .departure-countdown {
+  font-size: 72px;
+}
+
+.departure-countdown.imminent {
+  color: #ffcc00;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.departure-delay {
+  font-size: 32px;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin-top: 8px;
+}
+
+/* フッター */
+footer {
+  padding: 24px 60px;
+  background-color: #16213e;
+  border-top: 4px solid #0f3460;
+  text-align: center;
+}
+
+footer p {
+  font-size: 24px;
+  color: #666666;
+}
+
+/* 表示なしの場合 */
+.no-departures {
+  font-size: 56px;
+  color: #888888;
+  text-align: center;
+}
